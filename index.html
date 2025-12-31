@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C&S Crossover Service Program</title>
+    <style>
+        /* CSS Variables for Sacred & Royal Theme */
+        :root {
+            --deep-blue: #002366;
+            --gold: #D4AF37;
+            --soft-white: #fdfdfd;
+            --text-dark: #333;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--soft-white);
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-image: linear-gradient(rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.92)), 
+                              url('https://images.unsplash.com/photo-1544427920-c49ccfb85579?q=80&w=2000'); /* Subtle background */
+            background-attachment: fixed;
+            background-size: cover;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Georgia', serif;
+            color: var(--deep-blue);
+            text-align: center;
+        }
+        .logo{
+            margin-bottom: 0% auto;
+            padding: 10px;
+            font-size: 10%;
+            padding-left: 45%;
+        }
+        .contact{ 
+            padding-left: 38%;
+            color: #002366;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .Oke-Agbara{text-transform: uppercase; 
+                      font-size: 1.5rem;
+                      letter-spacing: 2px;
+        }
+
+        /* Header Section */
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            border-bottom: 3px double var(--gold);
+            margin-bottom: 30px;
+        }
+
+        .church-name {
+            font-size: 1.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            
+        }
+        
+        .theme {
+            font-style: italic;
+            font-size: 1.4rem;
+            color: var(--gold);
+            margin-bottom: 0px;
+        }
+
+        /* Order of Service Table */
+        section {
+            margin-bottom: 40px;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th {
+            background-color: var(--deep-blue);
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        /* Hymn Toggle Styles */
+        .hymn-card {
+            border: 1px solid var(--gold);
+            margin-bottom: 15px;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .hymn-header {
+            background: var(--deep-blue);
+            color: white;
+            padding: 15px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .hymn-content {
+            display: none;
+            padding: 20px;
+            background: white;
+            font-style: italic;
+            white-space: pre-line;
+            text-align: center;
+        }
+
+        /* Prayer Points */
+        .prayer-list {
+            list-style: none;
+            border: 2px solid var(--gold);
+            padding: 20px;
+            border-radius: 10px;
+            background: #fffdf5;
+        }
+
+        .prayer-list li {
+            margin-bottom: 15px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .prayer-list li::before {
+            content: "🙏";
+            position: absolute;
+            left: 0;
+        }
+
+        /* Buttons */
+        .print-btn {
+            display: block;
+            width: 200px;
+            margin: 20px auto;
+            padding: 12px;
+            background: var(--gold);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 1px solid #ddd;
+            font-size: 0.9rem;
+        }
+
+        .new-year-greet {
+            font-size: 1.5rem;
+            color: var(--deep-blue);
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 600px) {
+            .church-name { font-size: 1.4rem; }
+            th, td { padding: 8px; font-size: 0.9rem; }
+        }
+
+        /* Print Styles */
+        @media print {
+            .print-btn, .hymn-header::after { display: none; }
+            .hymn-content { display: block !important; }
+            body { background: white; }
+            .container { max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+<div class="logo"><img src="the sacred C&S Logo.jpeg" alt="My picture" width="100"></div>
+<div class="container">
+    <header>
+        <div class="church-name">The Sacred C&S church of Nigeria</div>
+        <div class="Oke-Agbara">Oke-Agbara Olorun Adegbite Parish.</div>
+        <h3>Address: Sw6/550A, beside CAC Agbokojo, Oke-Bola, Ibadan.</h3>
+        <p>New Year’s Eve Crossover Service | Dec 31st, 10:00 PM</p>
+        <div class="theme">"Behold am doing a new thing Isaiah 43:19. [ Si wò oʻ èmi yóò șe ohun tuntun]"</div>
+    </header>
+       
+
+
+    <!-- <button class="print-btn" onclick="window.print()">Print Program</button> -->
+
+    <section>
+        <h2>Order of Service</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Activity</th>
+                    <th>Led By</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Processional Hymn</td><td>Choir</td></tr>
+                <tr><td>Opening Service</td><td>Shepherd-in-Charge</td></tr>
+                <tr><td>Sanctification Psalms (Ps. 24)</td><td>four Aladura @ the four corner</td></tr>
+                <!-- <tr><td>Testimonies</td><td>General Members</td></tr> -->
+                <tr><td>Preacher</td><td>Snr. Gen.Rev.Apostolic Mother Irene Wiredu</td></tr>
+                <tr><td>The Crossover Prayer (11:30 PM)</td><td>Prophet Engr. Elijah Olabamiji</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section>
+        <h2>Hymns for the Night</h2>
+        
+        <div class="hymn-card">
+            <div class="hymn-header" onclick="toggleHymn('hymn1')">
+                <span>HYMN 88 Elese wa sodo Jesu</span>
+                <span>+</span>
+            </div>
+            <div id="hymn1" class="hymn-content">
+                1.MF; Elese wa sodo jesu
+Fun igbala re lofe
+on pe o ni ohun kele
+pe omo ma sako mo.
+
+Egbe: Kil`ao ro? Kil` ao so?
+Gbati Baba ba npe wa, 
+Pe omo siwo ko ma bo 
+wa siro ise re o.
+
+2.F Elese wa sodo Jesu
+Loni lojo igbala
+Yara ma si je ko pe ju
+iye mbe fun o loni
+
+Egbe; Kil`ao ro? Kil`ao so?
+
+3.CR; Sarafu damure giri
+Kerubu ma jafara
+Mp; Opo Okan ti se gbe lo
+Wa e wa s` agbo jesu
+
+Egbe; Kil`ao ro? Kil`ao so?
+
+4.F; Jesu Olori Egbe wa,
+Ife re ti sowon to,
+Ti o da Egbe yi sile,
+Pe k`a le ri Igbala,
+
+Egbe; Kil`ao ro? Kil`ao so?
+
+5.Mp; Aje nyonu, osu nyonu
+wa sabe abo jesu
+Ohun ibi t`o wuk`o je
+wa si egbe Serafu
+
+Egbe; Kil`ao ro? Kil` ao so?
+
+6. P; Elese ronu piwada
+ki akoko to koja
+ki metalokan to pe o 
+-pe wa siro ise re
+
+Egbe; Kil`ao ro? Kil`ao so?
+
+7.Cr; Ka le gbo nikehin ojo 
+pe o se omo rere
+Kerubu pelu Serafu
+Bo s`ayo Oluwa re.
+
+Egbe; Kil` ao ro? Kil`ao so?
+
+8.ff; Orin Halle Halleluya
+La o ko ni te Baba,
+Wo n`iyin at`ope ye fun?
+tit` aiye ainipekun
+
+Egbe: Kil`ao ro? Kil` ao so?
+Gbati Baba ba npe wa,
+pe omo siwo ko ma bo
+Wa jihin ise re o . Amin.
+            </div>
+        </div>
+
+        <div class="hymn-card">
+            <div class="hymn-header" onclick="toggleHymn('hymn2')">
+                <span>HYMN 90 Oba awon eni mimo 2 TIM.1;19</span>
+                <span>+</span>
+            </div>
+            <div id="hymn2" class="hymn-content">
+                1.mp; Oba awon eni mimo
+T`o mo`ye awon `ranwo
+Opo enit` Eda gbagbe
+Wa yika ite Re lai
+
+Egbe; Mimo Mimo Mimo(6times)
+Lo ye O
+Iwo L`a ba ma f`iyin
+Fun Olorun
+Edumare.
+
+2.mf; Eni`to wa ninu `mole
+T`oju enikan ko ri
+Mose ri akehinsi re
+Oju Mose ran b`orun
+
+Egbe; Mimo Mimo Mimo(6times)
+
+3.mf; Mole ti `kuku aiye bo
+Ntan `mole roro loke
+Nwon je omo Alade L`orun
+Eda gbagbe won l`aiye
+
+Egbe; Mimo Mimo Mimo(6times)
+
+4.mf; Lala at`iya won fun O
+Eda ko rohin re mo
+Iwa rere won farasin
+Oluwa nikan lo mo
+
+Egbe; Mimo Mimo Mimo(6times)
+
+5.p; Nwon farasin fun wa 
+Sugbon
+A ko won s` iwe iye
+igbagbo, adura,suru
+lala on `jakadi won.
+
+Egbe; Mimo Mimo Mimo(6times)
+
+6.mf; Nwon mo isura re
+Lohun
+ka wa mo won Oluwa
+Nigbati` O ba nsiro oso
+Ti mbe lara Ade re
+
+Egbe; Mimo Mimo Mimo(6times)
+
+7.mp; E wole f` Oba Ologo
+Serefu e wole fun
+Niwaju ite jehovah
+Olorun Metalokan
+
+Egbe; Mimo Mimo Mimo(6times)
+
+8.mp; E wole f`Oba Ologo 
+Kerubu e wole fun
+Niwaju ite Jehovah
+Olorun Metalokan
+
+Egbe; Mimo Mimo Mimo(6times) Amin.
+
+            </div>
+        </div>
+
+        <div class="hymn-card">
+            <div class="hymn-header" onclick="toggleHymn('hymn3')">
+                <span>HYMN 112 Jesu mo wa sodo Re.job .5,27</span>
+                <span>+</span>
+            </div>
+            <div id="hymn3" class="hymn-content">
+                1.mf; Jesu mo wa sodo Re,
+Je kin le ma to O lehin
+Bi `ni mi gbogbo po si.
+Ti ero mi gbogbo soji.
+
+Egbe; Eyin logo,eyin Mimo
+Ef`ope fun Baba loke Da wa si 
+l`egbe Serafu,Ni `kehin gba okan wa la.
+
+2.mf; Keferi imale e wa,
+Onigbagbo, ma kalo
+K`a jo yin Olorunwa,
+K`a le d`ade ni `kehin,
+
+Egbe; E yin logo etc
+
+3.mf; A dupe lowo Olorun
+T`o fi Jesu Kristi fun wa
+Lati ra araiye pada,
+Lowo ese at` esu.
+
+Egbe; E yin Logo etc
+
+4.mf; Egbe Serafu damure,
+Egbe Kerubu Kun f`adura
+Olugbala yio gba wa la
+Oluwosan Yio wo wa san
+
+Egbe; E yin logo etc.
+
+5.MF; Ojo mbo t`aiye yio pin,
+E sora enyin Mimo
+K`eni `waju te siwaju
+k`eni ehin ma jafara.
+
+Egbe; E yin logo etc.
+
+6. Awon to segun saju,
+Nwon nwo wa b`a ti nyo loni;
+Nwon nkan sara si wa wipe,
+Te siwaju, ma fa sehin
+
+Egbe; E yin logo etc.
+
+7. Ma siyemeji lona yi,
+B`o ti wu k`o le fun o to;
+Serafu mase foiya,
+Adun y`o kehin aiye re
+
+Egbe; E yin logo etc.
+
+8. Nigbati `pe kehin ba dun,
+Jesu y`o ko wa de kenaan
+je ka l`ayo lodo Re
+Fi wa s`agbala itura.
+
+Egbe; E yin logo etc.
+
+9. E f`ogo fun Baba loke,
+E f`ogo fun Omo pelu,
+E f`ogo fun Emi Mimo,
+Metalokan lope ye fun
+
+Egbe; E yin logo enyin Mimo
+E f`ope fun Baba loke
+Da wa si l`egbe Serafu,
+Ni kehin gb`okan wa la. Amin
+            </div>
+        </div>
+
+        <div class="hymn-card">
+            <div class="hymn-header" onclick="toggleHymn('hymn4')">
+                <span>HYMN 150 Enyin Angeli orun,e bu sayo.</span>
+                <span>+</span>
+            </div>
+            <div id="hymn4" class="hymn-content">
+                1.F; Enyin Angeli orun,e bu sayo.
+Kerubu Serafu aiye gberin
+K` awa ko ke Hosanna,Ka si 
+foribale fun,Metalokan olore.
+
+Egbe; Ka jo ho, ka jo yo,
+Nitori baba pe wa sinu agbo.
+ka jo ho, ka jo yo,
+ka si le n` iwa mimo,
+Ti y`o mu wa de kanaan.
+
+2.F;A dupe t`Olorun wa pelu wa
+Adupe pe michael je tiwa,
+E je ka jo damuso
+Ka si yin Baba loke,
+Ti O da wa si d`oni
+
+Egbe; Ka jo ho, ka jo yo, etc
+
+3.F; Oluso Aguntan Isreali,
+Iwo ti ki sun,ti ki togbe,
+Ma sai fi opa Re to, Awon
+to sun ninu wa,
+Ki ijo Re ko le ma tan
+
+Egbe; Ka jo ho, ka jo yo etc.
+
+4.f; Baba, ma sai se wa l`agutan Re,
+Ti yio ma gbo ipe oluwa re;
+Ma je ka sonu kuro,
+Ninu ona toro na,
+Ti o lo si ibi iye.
+
+Egbe; Ka jo ho ka jo yo etc.
+
+5.F; Alabukun fun n`iwo eniti
+O pese fun awon eni igbani;
+Jowo ma sai be wa wo,
+Pelu ebun rere Re,
+K`awa le sin O dopin.
+
+Egbe;  Ka Jo ho, ka jo yo etc.
+            </div>
+        </div>
+        
+        <div class="hymn-card">
+            <div class="hymn-header" onclick="toggleHymn('hymn5')">
+                <span>HYMN 138 Ji okan mi, dide layo;</span>
+                <span>+</span>
+            </div>
+            <div id="hymn5" class="hymn-content">
+                1. Ji okan mi, dide layo 
+Korin iyin Olugbala
+Ola Re bere orin mi 
+P;seun ife Re ti po to.
+
+2. O ri mo segbe n`isubu,
+Sibe, O fe mi l` afetan;
+O yo mi ninu osi mi.
+P;Seun ife Re tobi to.
+
+3. Ogun ota dide si mi.
+Aiye at` Esu ndena mi,
+on nmu mu la gbogbo re ja,
+`seun `fe Re n`ipa to.
+
+4. F; Gba `yonu de, b`awo, sanma,
+T`o su dudu t`o nsan ara;
+O duro ti mi larin re;
+seun fe Re ti n`ipa to.
+
+5. Gbagbogbo l` okan ese mi
+Nfe ya lehin oluwa mi.
+Sugbon bi mo ti ngbagbe Re
+iseun ife Re ki ye.
+
+6. Mo fere f`aye sile na,
+P; Mo fe bo low`ara iku;
+A K`emi `kehin mi korin
+iseun ife Re n`iku
+
+7. Nje k info lo ki nsi goke,
+S aiye imole titi lai;
+Ki nf` ayo iyanu korin
+iseun ife Re lorun Amin.
+            </div>
+        </div>
+        
+        <div class="hymn-card">
+            <div class="hymn-header" onclick="toggleHymn('hymn6')">
+                <span>HYMN 237  "Awa yin o/ Olorun;awa njewo pe"-ps 146;2
+                </span>
+                <span>+</span>
+            </div>
+            <div id="hymn6" class="hymn-content">
+                Awa yin o/ Olorun;awa njewo pe iwo li oluwa.
+Gbogbo aiye fi ori ba/le fun o ; Baba/aiye titi lai,
+Iwo li eniti gbogbo awon Angeli/nkigbe pe; orun
+ati gbogbo agbara/ti mbe ninu won.
+iwo li eniti awon kerubu ati awon/ serafu kigbe pe/
+nigbagbogbo pe,
+Mimo,Mimo,Mimo; Oluwa olorun a/wo omo ogun;
+orun/on aiye ku fun o/la nla ti ogo
+Egbe awon Aposteli ti/o l`ogo; yin-o
+Ogba awon woli tio dara yin-o
+Ogun awon Ajeriku ti/o l`ola yin-o
+Ijo mimo enia olorun ni gbogbo aiye; njewo re;
+Ba/ba; eni ola nla/ti ko nipekun
+
+Ati omo re ni/kansoso; 0/lola oloto;
+emi/mimo pelu o/lutunu;
+Kristi,Iwo li/ Oba ogo; iwo li omo/ lailai ti Baba.
+Nigbati iwo tewogba a fun ara re lati enia la;
+iwo ko korira/inu wundia.
+Nigbati iwo li segun oro/iku tan; iwo si ijoba orun
+sile fun gbogbo a/won onigbagbo.
+iwo joko lowo otun/olorun ninu/ogo ti Baba,
+Awa gbagbo pe i/ wo mbowa lati se/onidajo wa
+Nitorina li awa se ngbadura sodo re, ran awon omo,
+odo/ re lowo ti iwo ti fi eje re iye/biye ra pada.
+Se won lati ka won kun awon enia/mimo re; ninu ogo/ti ko nipekun.
+Oluwa, gba awon e/nia re la; ki iwo ki o si fi ibukun fun
+awon/enia ini re.
+Jo/ba won; ki iwo ki o magbe/won.
+soke lailai;Awa ngbe/iwo ga; lo/jojumo.
+Awa si nfi ori bale li o/ruko re titi aiye/ti ko nipekun.
+
+Fiyesi/Oluwa; lati pa wa mo lo/ ni li aliese
+Oluwa,/sanu fun wa sa/nu fun wa.
+Oluwa je ki anu Re ki o ma /ba le wa` gegebi awa ti
+ngbekele wa le o.
+Oluwa, iwo ni mo/gbekele; lai ma jeki n damu
+Amin.
+
+            </div>
+        </div>
+
+        <div class="hymn-card">
+            <div class="hymn-header" onclick="toggleHymn('hymn7')">
+                <span>HYMN; 241/279 Olorun t` odun t`o koja</span>
+                <span>+</span>
+            </div>
+            <div id="hymn7" class="hymn-content">
+                1.Olorun t` odun t`o koja
+ireti` eyi ti mbo;
+ib` isadi wa ni iji,
+At`ile wa lailai.
+
+MP:Labe,ojiji ite re
+2.L`awon enia re ngbe
+Tito l`apa re nikansoso
+Abo wa si daju.
+
+3.MF:K`awon oke k`oto duro,
+Tabi k`a to d`aiye
+Lailai iwo ni olorun
+Bakanna l`ailopin
+
+4.Egberun odun l`oju Re,
+Bi ale,Kan l`afemoju
+B`iso kan l` o ri
+Ki -orun k`o to la;
+
+5.Ojo wa bi odo sisan;
+Opo l`osi ngbe lo;
+Nwon nlo,nwon di eni gbagbe
+Bi ala ti a nro.
+
+6.UN:Olorun t`odun t`o koja
+iret`eyi ti mbo;
+Ma s`abo wa gba `yonu de;
+At`ile wa lailai. Amin
+
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>Prophetic Prayer Points</h2>
+        <ul class="prayer-list">
+            <li>We return all glory to God for the gift of life throughout the ending year.</li>
+            <li>We command the gates of the New Year to lift up their heads for our entry.</li>
+            <li>Every garment of sorrow from the old year is burnt by the fire of the Holy Ghost.</li>
+            <li>We declare divine health and supernatural abundance for all members.</li>
+        </ul>
+    </section>
+
+    <footer>
+        <h3>Special Announcements</h3>
+        <p>First Sunday Service of the year starts at 10:00 AM.</p>
+        <p>First Friday of the year vigil, Service start 12am.</p>
+        <div class="new-year-greet">HAPPY NEW YEAR TO ALL!</div>
+    </footer>
+</div>
+        <div class="contact">Olmo empire Global Services Limited.09017195069</div>
+
+<script>
+    function toggleHymn(id) {
+        const content = document.getElementById(id);
+        if (content.style.display === "block") {
+            content.style.display = "none";
+        } else {
+            content.style.display = "block";
+        }
+    }
+</script>
+
+</body>
+</html>
